@@ -1,0 +1,67 @@
+#! /usr/bin/vvp
+:ivl_version "11.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2009.vpi";
+S_0x5bad7e536d20 .scope package, "$unit" "$unit" 2 1;
+ .timescale 0 0;
+S_0x5bad7e536eb0 .scope module, "controller4" "controller4" 3 3;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "rst_n";
+    .port_info 2 /INPUT 1 "req_valid";
+    .port_info 3 /INPUT 1 "req_rw";
+    .port_info 4 /INPUT 32 "req_addr";
+    .port_info 5 /INPUT 32 "req_wdata";
+    .port_info 6 /OUTPUT 1 "resp_valid";
+    .port_info 7 /OUTPUT 32 "resp_rdata";
+    .port_info 8 /OUTPUT 1 "mem_req_valid";
+    .port_info 9 /OUTPUT 1 "mem_req_rw";
+    .port_info 10 /OUTPUT 32 "mem_addr";
+    .port_info 11 /OUTPUT 32 "mem_wdata";
+    .port_info 12 /INPUT 1 "mem_ready";
+    .port_info 13 /INPUT 32 "mem_rdata";
+P_0x5bad7e55f460 .param/l "ALLOCATE" 1 3 35, C4<0110>;
+P_0x5bad7e55f4a0 .param/l "IDLE" 1 3 29, C4<0000>;
+P_0x5bad7e55f4e0 .param/l "MISS_HANDLE" 1 3 33, C4<0100>;
+P_0x5bad7e55f520 .param/l "READ_HIT" 1 3 31, C4<0010>;
+P_0x5bad7e55f560 .param/l "REFILL" 1 3 36, C4<0111>;
+P_0x5bad7e55f5a0 .param/l "RESPOND" 1 3 37, C4<1000>;
+P_0x5bad7e55f5e0 .param/l "TAG_LOOKUP" 1 3 30, C4<0001>;
+P_0x5bad7e55f620 .param/l "WRITEBACK" 1 3 34, C4<0101>;
+P_0x5bad7e55f660 .param/l "WRITE_HIT" 1 3 32, C4<0011>;
+o0x773098e87018 .functor BUFZ 1, C4<z>; HiZ drive
+v0x5bad7e55fb80_0 .net "clk", 0 0, o0x773098e87018;  0 drivers
+v0x5bad7e584350_0 .var "mem_addr", 31 0;
+o0x773098e87078 .functor BUFZ 32, C4<zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz>; HiZ drive
+v0x5bad7e584430_0 .net "mem_rdata", 31 0, o0x773098e87078;  0 drivers
+o0x773098e870a8 .functor BUFZ 1, C4<z>; HiZ drive
+v0x5bad7e5844f0_0 .net "mem_ready", 0 0, o0x773098e870a8;  0 drivers
+v0x5bad7e5845b0_0 .var "mem_req_rw", 0 0;
+v0x5bad7e5846c0_0 .var "mem_req_valid", 0 0;
+v0x5bad7e584780_0 .var "mem_wdata", 31 0;
+o0x773098e87168 .functor BUFZ 32, C4<zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz>; HiZ drive
+v0x5bad7e584860_0 .net "req_addr", 31 0, o0x773098e87168;  0 drivers
+o0x773098e87198 .functor BUFZ 1, C4<z>; HiZ drive
+v0x5bad7e584940_0 .net "req_rw", 0 0, o0x773098e87198;  0 drivers
+v0x5bad7e584a00_0 .net "req_tag", 19 0, L_0x5bad7e585120;  1 drivers
+o0x773098e871f8 .functor BUFZ 1, C4<z>; HiZ drive
+v0x5bad7e584ae0_0 .net "req_valid", 0 0, o0x773098e871f8;  0 drivers
+o0x773098e87228 .functor BUFZ 32, C4<zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz>; HiZ drive
+v0x5bad7e584ba0_0 .net "req_wdata", 31 0, o0x773098e87228;  0 drivers
+v0x5bad7e584c80_0 .var "resp_rdata", 31 0;
+v0x5bad7e584d60_0 .var "resp_valid", 0 0;
+o0x773098e872b8 .functor BUFZ 1, C4<z>; HiZ drive
+v0x5bad7e584e20_0 .net "rst_n", 0 0, o0x773098e872b8;  0 drivers
+L_0x5bad7e585120 .part o0x773098e87168, 12, 20;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "-";
+    "/home/ashvinikumar/phinity/cursor/controller4/controller4/sources/controller4.v";
